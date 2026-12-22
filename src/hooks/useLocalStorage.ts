@@ -8,9 +8,13 @@ const useLocalStorage = <V>(
   const [state, setState] = useState<V>(() => {
     const valueInLocalStorage = window.localStorage.getItem(key);
     if (valueInLocalStorage) {
-      return deserialize(valueInLocalStorage);
+      try {
+        return deserialize(valueInLocalStorage);
+      } catch {
+        return defaultValue as V;
+      }
     }
-    return defaultValue;
+    return defaultValue as V;
   });
 
   const prevKeyRef = useRef(key);

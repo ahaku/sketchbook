@@ -1,4 +1,4 @@
-import { useState, FocusEvent, ChangeEvent } from "react";
+import { useRef, useState, FocusEvent, ChangeEvent } from "react";
 import s from "./NameInput.module.scss";
 
 interface Props {
@@ -9,9 +9,22 @@ interface Props {
 
 const NameInput = ({ onNameChange, onCancel, defaultValue }: Props) => {
   const [value, setValue] = useState(defaultValue || "");
+  const submittedRef = useRef(false);
+
+  const submit = () => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
+    onNameChange(value);
+  };
+
+  const cancel = () => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
+    onCancel?.();
+  };
 
   const onBlur = () => {
-    onNameChange(value);
+    submit();
   };
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -23,11 +36,12 @@ const NameInput = ({ onNameChange, onCancel, defaultValue }: Props) => {
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    e.stopPropagation();
     if (e.key === "Enter") {
-      onNameChange(value);
+      submit();
     }
     if (e.key === "Escape") {
-      onCancel?.();
+      cancel();
     }
   };
 

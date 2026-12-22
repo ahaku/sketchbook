@@ -28,4 +28,4 @@ To access your sketches offline, make sure to install Sketchbook as a PWA by cli
 ### Built with
 - [Excalidraw](https://github.com/excalidraw/excalidraw)
 - [DexieDB](https://github.com/dexie/Dexie.js)
-- [CRA](https://github.com/facebook/create-react-app)
+- [Vite](https://vite.dev/)

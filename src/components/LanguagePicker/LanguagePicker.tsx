@@ -14,7 +14,7 @@ const LanguagePicker = () => {
     <select
       className={s.languagePicker}
       name="language"
-      defaultValue={langCode}
+      value={langCode}
       onChange={handleChange}
       title={"Excalidraw language"}
     >

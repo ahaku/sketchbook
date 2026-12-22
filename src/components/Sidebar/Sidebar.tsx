@@ -9,7 +9,7 @@ import { useLocation } from "react-router-dom";
 import { Paths as P } from "../../paths";
 
 const Sidebar = () => {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
   const showHomeButton = location.pathname !== P.home && !expanded;

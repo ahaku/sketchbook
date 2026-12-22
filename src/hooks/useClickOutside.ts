@@ -1,6 +1,9 @@
 import { RefObject, useEffect } from "react";
 
-const useClickOutside = (ref: RefObject<HTMLElement>, handler: Function) => {
+const useClickOutside = (
+  ref: RefObject<HTMLElement | null>,
+  handler: (event: Event) => void
+) => {
   useEffect(() => {
     const listener = (event: Event) => {
       if (!ref.current || ref.current.contains(event.target as Node)) {

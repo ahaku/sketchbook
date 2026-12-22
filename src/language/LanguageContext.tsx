@@ -17,7 +17,7 @@ export const useLanguageContext = () => useContext(LanguageContext);
 export const LanguageProvider = ({
   children,
 }: {
-  children: React.ReactElement;
+  children: React.ReactNode;
 }) => {
   const [langCode, setLangCode] = useLocalStorage<string>(
     "language",

@@ -14,7 +14,7 @@ const ThemeContext = createContext<ThemeContextData>({
 export const useThemeContext = () => useContext(ThemeContext);
 
 interface ThemeProviderProps {
-  children: React.ReactElement;
+  children: React.ReactNode;
 }
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const [theme, setTheme] = useLocalStorage<Theme>("theme", "light");

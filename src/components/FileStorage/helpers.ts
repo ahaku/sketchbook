@@ -48,6 +48,13 @@ export const edit = (
   });
 };
 
+export const collectItemIds = (item: StorageItem): string[] => {
+  const childIds = Array.isArray(item.children)
+    ? item.children.flatMap(collectItemIds)
+    : [];
+  return [item.id, ...childIds];
+};
+
 export const remove = (
   items: StorageItem[],
   removeId: string

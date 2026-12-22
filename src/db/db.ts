@@ -4,8 +4,8 @@ import { uuidv4 } from "../helpers/utils";
 import { Sketch, StorageItem } from "../types";
 
 export class Database extends Dexie {
-  [DBNames.storage]!: Table<StorageItem[]>;
-  [DBNames.sketches]!: Table<Sketch>;
+  [DBNames.storage]!: Table<StorageItem[], string>;
+  [DBNames.sketches]!: Table<Sketch, number>;
 
   constructor() {
     super(DB_NAME);
@@ -56,7 +56,7 @@ export class Database extends Dexie {
 }
 export const updateStorage = async (items: StorageItem[]) => {
   try {
-    await db.storage.update(STORAGE_KEY, items);
+    await db.storage.put(items, STORAGE_KEY);
     console.log("Successful update");
   } catch (error) {
     console.error(`Failed to modify, ${error}`);

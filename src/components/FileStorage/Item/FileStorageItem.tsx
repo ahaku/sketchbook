@@ -7,6 +7,10 @@ interface FileStorageItemProps {
   addItem: (parentId: string, itemToAdd: StorageItem) => void;
   editItem: (itemId: string, patch: Partial<StorageItem>) => void;
   removeItem: (itemId: string) => void;
+  expandedFolders: string[];
+  toggleFolder: (folderId: string) => void;
+  expandFolder: (folderId: string) => void;
+  pruneExpandedFolders: (removedIds: string[]) => void;
 }
 
 const FileStorageItem = ({
@@ -14,6 +18,10 @@ const FileStorageItem = ({
   addItem,
   editItem,
   removeItem,
+  expandedFolders,
+  toggleFolder,
+  expandFolder,
+  pruneExpandedFolders,
 }: FileStorageItemProps) => {
   const { isFolder } = item;
 
@@ -27,6 +35,10 @@ const FileStorageItem = ({
       addItem={addItem}
       editItem={editItem}
       removeItem={removeItem}
+      expandedFolders={expandedFolders}
+      toggleFolder={toggleFolder}
+      expandFolder={expandFolder}
+      pruneExpandedFolders={pruneExpandedFolders}
     />
   );
 };

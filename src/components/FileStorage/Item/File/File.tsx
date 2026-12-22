@@ -19,7 +19,7 @@ const File = ({ item, editItem, removeItem }: FileProps) => {
   const navigate = useNavigate();
   const { name, id } = item;
   const location = useLocation();
-  const active = location?.pathname.endsWith(id);
+  const active = location.pathname === `/${id}`;
   const [showInput, setShowInput] = useState<boolean>(false);
 
   const onEditClick = (e: React.MouseEvent) => {

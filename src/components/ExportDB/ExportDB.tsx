@@ -18,11 +18,13 @@ const ExportDB = () => {
       const file = new File([blob], fileName, {
         type: "application/json",
       });
+      const url = URL.createObjectURL(file);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(file);
+      a.href = url;
       a.download = fileName;
       a.click();
       a.remove();
+      URL.revokeObjectURL(url);
       setStatus(Statuses.SUCCESS);
     } catch (error) {
       console.log("error :", error);
