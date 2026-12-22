@@ -13,6 +13,41 @@
     justify-items: center;
     color: inherit;
 
+    .newSketchBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--sidebar-accent);
+      background-color: var(--sidebar-item-active);
+      border: 1px solid var(--sidebar-accent-soft);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease,
+        border-color 0.15s ease, transform 0.1s ease;
+
+      &:hover:not(:disabled) {
+        background-color: var(--sidebar-accent);
+        color: #ffffff;
+        border-color: var(--sidebar-accent);
+      }
+
+      &:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+    }
+
     a {
       color: inherit;
       text-decoration: none;

@@ -1,6 +1,8 @@
-import { render, screen, fireEvent } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter, Route, Routes, useParams } from "react-router-dom";
 import { vi, describe, it, expect, beforeEach } from "vitest";
+import db from "./db";
+import { STORAGE_KEY } from "./constants";
 import {
   add,
   edit,
@@ -168,6 +170,75 @@ describe("HomePage", () => {
     expect(
       screen.getByText("There's nothing to show here")
     ).toBeInTheDocument();
+  });
+
+  it("creates a new sketch in the root folder and navigates to it", async () => {
+    mockUseLiveQuery.mockReturnValue([]);
+    const getSpy = vi.spyOn(db.storage, "get").mockResolvedValue([
+      {
+        id: "root",
+        name: "Sketches",
+        isFolder: true,
+        path: [],
+        children: [],
+      },
+    ]);
+    const putSpy = vi.spyOn(db.storage, "put").mockResolvedValue(STORAGE_KEY);
+    const addSpy = vi.spyOn(db.sketches, "add").mockResolvedValue(1);
+
+    const SketchRouteSpy = () => {
+      const { sketchId } = useParams();
+      return <div data-testid="sketch-route">{sketchId}</div>;
+    };
+
+    try {
+      render(
+        <MemoryRouter initialEntries={["/"]}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/:sketchId" element={<SketchRouteSpy />} />
+          </Routes>
+        </MemoryRouter>
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "New Sketch" }));
+
+      const routeEl = await screen.findByTestId("sketch-route");
+      const createdId = routeEl.textContent;
+      expect(createdId).toBeTruthy();
+
+      await waitFor(() => {
+        expect(addSpy).toHaveBeenCalledTimes(1);
+        expect(putSpy).toHaveBeenCalledTimes(1);
+      });
+
+      expect(addSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          fileId: createdId,
+          path: ["root"],
+          data: { elements: [], appState: {}, files: {} },
+        })
+      );
+      expect(putSpy).toHaveBeenCalledWith(
+        [
+          expect.objectContaining({
+            id: "root",
+            children: [
+              expect.objectContaining({
+                id: createdId,
+                isFolder: false,
+                path: ["root"],
+              }),
+            ],
+          }),
+        ],
+        STORAGE_KEY
+      );
+    } finally {
+      getSpy.mockRestore();
+      putSpy.mockRestore();
+      addSpy.mockRestore();
+    }
   });
 });
 
