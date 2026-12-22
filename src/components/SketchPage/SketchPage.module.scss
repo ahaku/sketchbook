@@ -3,7 +3,7 @@
   place-items: end;
   height: 100%;
   .excalidraWrapper {
-    width: calc(100% - 18px);
+    width: calc(100% - var(--sidebar-rail-width));
     height: 100%;
   }
 }

@@ -23,9 +23,12 @@ export const LanguageProvider = ({
     "language",
     defaultLang.code
   );
+  const safeLangCode = langCode.startsWith("__test__")
+    ? defaultLang.code
+    : langCode;
 
   return (
-    <LanguageContext.Provider value={{ langCode, setLangCode }}>
+    <LanguageContext.Provider value={{ langCode: safeLangCode, setLangCode }}>
       {children}
     </LanguageContext.Provider>
   );

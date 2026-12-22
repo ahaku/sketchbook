@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { LuFile } from "react-icons/lu";
 import db from "../../../../db";
 import { StorageItem } from "../../../../types";
-import { BsCardImage } from "react-icons/bs";
 import s from "./File.module.scss";
 import EditIcon from "../../../common/EditIcon";
 import { useState } from "react";
@@ -53,7 +53,7 @@ const File = ({ item, editItem, removeItem }: FileProps) => {
   return (
     <div data-active={active} onClick={onClick} className={s.file}>
       <div className={s.header}>
-        <BsCardImage />
+        <LuFile size={15} className={s.icon} />
 
         {showInput ? (
           <NameInput
@@ -62,13 +62,23 @@ const File = ({ item, editItem, removeItem }: FileProps) => {
             defaultValue={name}
           />
         ) : (
-          <span>{name}</span>
+          <span className={s.name}>{name}</span>
         )}
       </div>
-      <div className={s.actions}>
-        <EditIcon onClick={onEditClick} />
-        <RemoveButton onConfirm={onRemove} />
-      </div>
+      {!showInput && (
+        <div className={s.actions}>
+          <button
+            type="button"
+            className={s.actionBtn}
+            onClick={onEditClick}
+            title="Rename"
+            aria-label="Rename"
+          >
+            <EditIcon size={14} />
+          </button>
+          <RemoveButton onConfirm={onRemove} />
+        </div>
+      )}
     </div>
   );
 };

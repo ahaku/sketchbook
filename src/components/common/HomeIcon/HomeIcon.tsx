@@ -1,8 +1,8 @@
 import { IconBaseProps } from "react-icons";
-import { IoHomeSharp } from "react-icons/io5";
+import { LuHouse } from "react-icons/lu";
 
 const HomeIcon = ({ ...rest }: IconBaseProps) => {
-  return <IoHomeSharp {...rest} />;
+  return <LuHouse {...rest} />;
 };
 
 export default HomeIcon;

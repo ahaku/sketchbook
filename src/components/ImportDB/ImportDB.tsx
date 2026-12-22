@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { importInto } from "dexie-export-import";
-import { TbDatabaseImport } from "react-icons/tb";
+import { LuUpload } from "react-icons/lu";
 import s from "./ImportDB.module.scss";
 
 import db from "../../db";
@@ -41,11 +41,13 @@ const ImportDB = () => {
   };
   return (
     <button
+      type="button"
       title={"Import database"}
+      aria-label={"Import database"}
       onClick={!isLoading ? onClick : undefined}
       className={s.importDB}
     >
-      {isLoading ? <Spinner /> : <TbDatabaseImport size={18} />}
+      {isLoading ? <Spinner /> : <LuUpload size={16} />}
     </button>
   );
 };

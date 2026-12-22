@@ -1,0 +1,17 @@
+.sidebarFooter {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--sidebar-border);
+  box-sizing: border-box;
+}
+
+.utils {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}

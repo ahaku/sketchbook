@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { LuChevronRight, LuFile, LuFolder, LuFolderOpen } from "react-icons/lu";
 import db from "../../../../db";
 import { uuidv4 } from "../../../../helpers/utils";
 import { StorageItem } from "../../../../types";
@@ -6,7 +7,6 @@ import { Paths as P } from "../../../../paths";
 import { collectItemIds } from "../../helpers";
 import FileStorageItem from "../FileStorageItem";
 import s from "./Folder.module.scss";
-import { FaFolderOpen, FaFolder } from "react-icons/fa";
 import EditIcon from "../../../common/EditIcon";
 import AddFileIcon from "../../../common/AddFileIcon";
 import AddFolderIcon from "../../../common/AddFolderIcon";
@@ -50,7 +50,7 @@ const Folder = ({
     isFolder: false,
   });
 
-  const isExpanded = expandedFolders.includes(id);
+  const isExpanded = isRoot || expandedFolders.includes(id);
 
   const sortedChildren = [...(children || [])].sort(
     (a, b) => Number(b.isFolder) - Number(a.isFolder)
@@ -58,7 +58,7 @@ const Folder = ({
 
   const onAddClick = (e: React.MouseEvent, isFolder = true) => {
     e.stopPropagation();
-    expandFolder(id);
+    if (!isRoot) expandFolder(id);
     setCreateData({
       showNewItem: true,
       isFolder,
@@ -133,9 +133,23 @@ const Folder = ({
 
   return (
     <div className={s.folder}>
-      <div onClick={() => toggleFolder(id)} className={s.header}>
+      <div
+        onClick={isRoot ? undefined : () => toggleFolder(id)}
+        className={s.header}
+        data-root={isRoot}
+      >
         <div className={s.info}>
-          {isExpanded ? <FaFolderOpen /> : <FaFolder />}
+          {!isRoot && (
+            <LuChevronRight
+              size={13}
+              className={`${s.chevron} ${isExpanded ? s.chevronOpen : ""}`}
+            />
+          )}
+          {isExpanded ? (
+            <LuFolderOpen size={15} className={s.icon} />
+          ) : (
+            <LuFolder size={15} className={s.icon} />
+          )}
           {showInput ? (
             <NameInput
               onNameChange={onNameChange}
@@ -143,22 +157,57 @@ const Folder = ({
               defaultValue={name}
             />
           ) : (
-            <span>{name}</span>
+            <span className={s.name}>{name}</span>
           )}
         </div>
-        <div className={s.actions}>
-          <AddFolderIcon onClick={onAddClick} />
-          <AddFileIcon onClick={(e) => onAddClick(e, false)} />
-          <EditIcon onClick={onEditClick} />
-          <RemoveButton
-            onConfirm={isRoot ? onDropDb : onRemove}
-            confirmText={isRoot ? "Drop all ?" : "Delete ?"}
-          />
-        </div>
+        {!showInput && (
+          <div className={s.actions}>
+            <button
+              type="button"
+              className={s.actionBtn}
+              onClick={onAddClick}
+              title="New folder"
+              aria-label="New folder"
+            >
+              <AddFolderIcon size={14} />
+            </button>
+            <button
+              type="button"
+              className={s.actionBtn}
+              onClick={(e) => onAddClick(e, false)}
+              title="New sketch"
+              aria-label="New sketch"
+            >
+              <AddFileIcon size={14} />
+            </button>
+            <button
+              type="button"
+              className={s.actionBtn}
+              onClick={onEditClick}
+              title="Rename"
+              aria-label="Rename"
+            >
+              <EditIcon size={14} />
+            </button>
+            <RemoveButton
+              onConfirm={isRoot ? onDropDb : onRemove}
+              confirmText={isRoot ? "Drop all ?" : "Delete ?"}
+            />
+          </div>
+        )}
       </div>
-      <div className={`${isExpanded ? s.expanded : s.collapsed}`}>
+      <div
+        className={
+          isExpanded ? (isRoot ? s.rootChildren : s.children) : s.collapsed
+        }
+      >
         {createData.showNewItem && (
           <div className={s.newItem}>
+            {createData.isFolder ? (
+              <LuFolder size={15} className={s.icon} />
+            ) : (
+              <LuFile size={15} className={s.icon} />
+            )}
             <NameInput
               onNameChange={onAdd}
               onCancel={onNewItemCancel}

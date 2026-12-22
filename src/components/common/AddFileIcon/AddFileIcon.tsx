@@ -1,8 +1,8 @@
 import { IconBaseProps } from "react-icons";
-import { AiOutlineFile } from "react-icons/ai";
+import { LuFilePlus } from "react-icons/lu";
 
 const AddFileIcon = ({ ...rest }: IconBaseProps) => {
-  return <AiOutlineFile {...rest} />;
+  return <LuFilePlus {...rest} />;
 };
 
 export default AddFileIcon;

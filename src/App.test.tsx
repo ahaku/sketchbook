@@ -9,11 +9,24 @@ import {
 } from "./components/FileStorage/helpers";
 import NameInput from "./components/common/NameInput";
 import HomePage from "./components/HomePage";
+import Sidebar from "./components/Sidebar";
+import FileStorage from "./components/FileStorage";
+import languageList from "./language/languageList";
 import { StorageItem } from "./types";
 
 const mockUseLiveQuery = vi.fn();
 vi.mock("dexie-react-hooks", () => ({
   useLiveQuery: (...args: unknown[]) => mockUseLiveQuery(...args),
+}));
+
+vi.mock("@excalidraw/excalidraw", () => ({
+  defaultLang: { code: "en", label: "English" },
+  languages: [
+    { code: "__test__", label: "test language" },
+    { code: "__test__.rtl", label: "test language (rtl)" },
+    { code: "en", label: "English" },
+    { code: "ru-RU", label: "Русский" },
+  ],
 }));
 
 describe("FileStorage helpers", () => {
@@ -155,5 +168,116 @@ describe("HomePage", () => {
     expect(
       screen.getByText("There's nothing to show here")
     ).toBeInTheDocument();
+  });
+});
+
+describe("Sidebar", () => {
+  beforeEach(() => {
+    mockUseLiveQuery.mockReset();
+    mockUseLiveQuery.mockReturnValue([]);
+  });
+
+  it("expands via Open sidebar button and collapses via Collapse button and Escape", () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Sidebar />
+      </MemoryRouter>
+    );
+
+    const openBtn = screen.getByRole("button", { name: "Open sidebar" });
+    const drawer = screen
+      .getByRole("button", { name: "Collapse sidebar", hidden: true })
+      .closest("[aria-hidden]");
+    expect(drawer).toHaveAttribute("aria-hidden", "true");
+
+    fireEvent.click(openBtn);
+    expect(drawer).toHaveAttribute("aria-hidden", "false");
+
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(drawer).toHaveAttribute("aria-hidden", "true");
+
+    fireEvent.click(openBtn);
+    expect(drawer).toHaveAttribute("aria-hidden", "false");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(drawer).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("shows rail Home button on sketch route and omits it in the rail on home route", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Sidebar />
+      </MemoryRouter>
+    );
+
+    const homeLinksOnRoot = screen.getAllByRole("link", {
+      name: "Home",
+      hidden: true,
+    });
+    expect(homeLinksOnRoot).toHaveLength(1);
+    expect(homeLinksOnRoot[0]).toHaveTextContent("Sketchbook");
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={["/sketch-1"]}>
+        <Sidebar />
+      </MemoryRouter>
+    );
+
+    const homeLinksOnSketch = screen.getAllByRole("link", {
+      name: "Home",
+      hidden: true,
+    });
+    expect(homeLinksOnSketch).toHaveLength(2);
+  });
+});
+
+describe("FileStorage root folder", () => {
+  beforeEach(() => {
+    localStorage.setItem("expanded-folders", "[]");
+    mockUseLiveQuery.mockReset();
+  });
+
+  it("keeps root folder expanded even when expanded-folders is empty and header is clicked", () => {
+    mockUseLiveQuery.mockReturnValue([
+      {
+        id: "root",
+        name: "Sketches",
+        isFolder: true,
+        path: [],
+        children: [
+          {
+            id: "file-1",
+            name: "example.sketch",
+            isFolder: false,
+            path: ["root"],
+          },
+        ],
+      },
+    ]);
+
+    render(
+      <MemoryRouter>
+        <FileStorage />
+      </MemoryRouter>
+    );
+
+    const rootHeader = screen.getByText("Sketches").closest("[data-root]");
+    expect(rootHeader).toHaveAttribute("data-root", "true");
+
+    const child = screen.getByText("example.sketch");
+    const childrenContainer = child.closest("[data-active]")?.parentElement;
+    expect(childrenContainer?.className).toMatch(/rootChildren/);
+    expect(childrenContainer?.className).not.toMatch(/collapsed/);
+
+    fireEvent.click(rootHeader!);
+    expect(childrenContainer?.className).toMatch(/rootChildren/);
+    expect(childrenContainer?.className).not.toMatch(/collapsed/);
+  });
+});
+
+describe("languageList", () => {
+  it("excludes Excalidraw dev test languages", () => {
+    expect(languageList.map((lang) => lang.code)).toEqual(["en", "ru-RU"]);
   });
 });

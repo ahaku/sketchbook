@@ -1,20 +1,21 @@
-import { BsFillSunFill } from "react-icons/bs";
-import { RiMoonClearFill } from "react-icons/ri";
+import { LuMoon, LuSun } from "react-icons/lu";
 import { useThemeContext } from "../../theme/ThemeContext";
 import s from "./ThemeToggler.module.scss";
 
 const ThemeToggler = () => {
   const { theme, setTheme } = useThemeContext();
   const nextTheme = theme === "light" ? "dark" : "light";
-  const icon =
-    theme === "light" ? (
-      <RiMoonClearFill size={18} title="Dark mode" />
-    ) : (
-      <BsFillSunFill size={18} title="Light mode" />
-    );
+  const label = theme === "light" ? "Dark mode" : "Light mode";
+  const icon = theme === "light" ? <LuMoon size={16} /> : <LuSun size={16} />;
 
   return (
-    <button className={s.themeToggler} onClick={() => setTheme(nextTheme)}>
+    <button
+      type="button"
+      className={s.themeToggler}
+      onClick={() => setTheme(nextTheme)}
+      title={label}
+      aria-label={label}
+    >
       {icon}
     </button>
   );

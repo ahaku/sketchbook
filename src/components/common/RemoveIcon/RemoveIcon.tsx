@@ -1,8 +1,8 @@
 import { IconBaseProps } from "react-icons";
-import { AiFillDelete } from "react-icons/ai";
+import { LuTrash2 } from "react-icons/lu";
 
 const RemoveIcon = ({ ...rest }: IconBaseProps) => {
-  return <AiFillDelete {...rest} />;
+  return <LuTrash2 {...rest} />;
 };
 
 export default RemoveIcon;

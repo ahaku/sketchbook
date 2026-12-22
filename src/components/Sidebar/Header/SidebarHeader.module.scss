@@ -1,19 +1,42 @@
-@use "../../../styles/common.scss";
-
 .sidebarHeader {
-  position: fixed;
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 10px 0 12px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid var(--sidebar-border);
   box-sizing: border-box;
-  min-height: 28px;
-  padding: 4px;
-  width: 100%;
-  background-color: var(--background-secondary);
-  overflow: hidden;
+}
 
-  a {
-    text-decoration: none;
-    color: currentColor;
-    @extend %flexCenter;
+.brandLink {
+  height: 30px;
+  padding: 0 8px 0 6px;
+  border-radius: 7px;
+  color: var(--sidebar-text-active);
+  transition: background-color 0.14s ease;
+
+  &:hover {
+    background-color: var(--sidebar-item-hover);
+  }
+}
+
+.collapseBtn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sidebar-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+
+  &:hover {
+    background-color: var(--sidebar-item-hover);
+    color: var(--sidebar-text-active);
   }
 }

@@ -3,3 +3,19 @@
 .homeBtn {
   @extend %flexCenter;
 }
+
+.link {
+  @extend %flexCenter;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}

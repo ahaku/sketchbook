@@ -1,18 +1,24 @@
-import ExportDB from "../../ExportDB";
-import ImportDB from "../../ImportDB";
-import LanguagePicker from "../../LanguagePicker";
-import ThemeToggler from "../../ThemeToggler";
+import { LuPanelLeftClose } from "react-icons/lu";
+import HomeButton from "../../common/HomeButton";
 import s from "./SidebarHeader.module.scss";
-import HomeButton from "../../common/HomeButton/HomeButton";
 
-const SidebarHeader = () => {
+interface SidebarHeaderProps {
+  onCollapse: () => void;
+}
+
+const SidebarHeader = ({ onCollapse }: SidebarHeaderProps) => {
   return (
     <div className={s.sidebarHeader}>
-      <HomeButton />
-      <LanguagePicker />
-      <ImportDB />
-      <ExportDB />
-      <ThemeToggler />
+      <HomeButton label="Sketchbook" className={s.brandLink} />
+      <button
+        type="button"
+        className={s.collapseBtn}
+        onClick={onCollapse}
+        aria-label="Collapse sidebar"
+        title="Collapse sidebar"
+      >
+        <LuPanelLeftClose size={17} />
+      </button>
     </div>
   );
 };

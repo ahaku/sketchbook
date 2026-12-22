@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
-import { BiCheck } from "react-icons/bi";
-import { IoCloseSharp } from "react-icons/io5";
+import { LuCheck, LuX } from "react-icons/lu";
 import { useClickOutside } from "../../../hooks";
 import RemoveIcon from "../RemoveIcon";
 import s from "./RemoveButton.module.scss";
@@ -28,16 +27,41 @@ const RemoveButton = ({ onConfirm, confirmText = "Delete ?" }: Props) => {
   return (
     <div
       className={s.removeButton}
+      data-confirming={showConfirm}
       onClick={(e) => {
         e.stopPropagation();
       }}
     >
-      <RemoveIcon onClick={onClickHandler} />
+      <button
+        type="button"
+        className={s.trigger}
+        onClick={onClickHandler}
+        title={confirmText}
+        aria-label={confirmText}
+      >
+        <RemoveIcon size={14} />
+      </button>
       {showConfirm && (
         <div className={s.confirmWrapper} ref={ref}>
-          <span>{confirmText}</span>
-          <BiCheck size={24} onClick={onConfirm} />
-          <IoCloseSharp size={22} onClick={closeConfirm} />
+          <span className={s.confirmText}>{confirmText}</span>
+          <button
+            type="button"
+            className={`${s.confirmBtn} ${s.acceptBtn}`}
+            onClick={onConfirm}
+            title="Confirm"
+            aria-label="Confirm"
+          >
+            <LuCheck size={13} />
+          </button>
+          <button
+            type="button"
+            className={`${s.confirmBtn} ${s.cancelBtn}`}
+            onClick={closeConfirm}
+            title="Cancel"
+            aria-label="Cancel"
+          >
+            <LuX size={13} />
+          </button>
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 import { exportDB } from "dexie-export-import";
-import { TbDatabaseExport } from "react-icons/tb";
+import { LuDownload } from "react-icons/lu";
 import s from "./ExportDB.module.scss";
 import db from "../../db";
 import { useState } from "react";
@@ -33,11 +33,13 @@ const ExportDB = () => {
   };
   return (
     <button
+      type="button"
       title={"Export database"}
+      aria-label={"Export database"}
       onClick={!isLoading ? onClick : undefined}
       className={s.exportDB}
     >
-      {isLoading ? <Spinner /> : <TbDatabaseExport size={18} />}
+      {isLoading ? <Spinner /> : <LuDownload size={16} />}
     </button>
   );
 };

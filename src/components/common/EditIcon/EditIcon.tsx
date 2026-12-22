@@ -1,8 +1,8 @@
 import { IconBaseProps } from "react-icons";
-import { GoPencil } from "react-icons/go";
+import { LuPencil } from "react-icons/lu";
 
 const EditIcon = ({ ...rest }: IconBaseProps) => {
-  return <GoPencil {...rest} />;
+  return <LuPencil {...rest} />;
 };
 
 export default EditIcon;

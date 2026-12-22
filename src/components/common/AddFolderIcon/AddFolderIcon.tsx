@@ -1,8 +1,8 @@
 import { IconBaseProps } from "react-icons";
-import { FiFolderPlus } from "react-icons/fi";
+import { LuFolderPlus } from "react-icons/lu";
 
 const AddFolderIcon = ({ ...rest }: IconBaseProps) => {
-  return <FiFolderPlus {...rest} />;
+  return <LuFolderPlus {...rest} />;
 };
 
 export default AddFolderIcon;
