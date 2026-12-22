@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import { useLocalStorage } from "../hooks";
 import { defaultLang } from "@excalidraw/excalidraw";
+import languageList from "./languageList";
 
 interface LanguageContextData {
   langCode: string;
@@ -23,9 +24,12 @@ export const LanguageProvider = ({
     "language",
     defaultLang.code
   );
-  const safeLangCode = langCode.startsWith("__test__")
-    ? defaultLang.code
-    : langCode;
+  const safeLangCode =
+    typeof langCode === "string" &&
+    !langCode.startsWith("__test__") &&
+    languageList.some((l) => l.code === langCode)
+      ? langCode
+      : defaultLang.code;
 
   return (
     <LanguageContext.Provider value={{ langCode: safeLangCode, setLangCode }}>

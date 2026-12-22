@@ -4,3 +4,4 @@ export enum DBNames {
   sketches = "sketches",
 }
 export const STORAGE_KEY = "STORAGE_KEY";
+export const STORAGE_PREFIX = "sketchbook:";

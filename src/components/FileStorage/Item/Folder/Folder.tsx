@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { LuChevronRight, LuFile, LuFolder, LuFolderOpen } from "react-icons/lu";
+import { STORAGE_PREFIX } from "../../../../constants";
 import db from "../../../../db";
 import { uuidv4 } from "../../../../helpers/utils";
 import { StorageItem } from "../../../../types";
@@ -125,7 +126,7 @@ const Folder = ({
   const onDropDb = (e: React.MouseEvent) => {
     e.stopPropagation();
     db.delete().then(() => {
-      localStorage.setItem("expanded-folders", "[]");
+      localStorage.setItem(`${STORAGE_PREFIX}expanded-folders`, "[]");
       window.location.hash = "";
       window.location.reload();
     });

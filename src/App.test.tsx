@@ -14,6 +14,7 @@ import HomePage from "./components/HomePage";
 import Sidebar from "./components/Sidebar";
 import FileStorage from "./components/FileStorage";
 import languageList from "./language/languageList";
+import { ThemeProvider, useThemeContext } from "./theme/ThemeContext";
 import { StorageItem } from "./types";
 
 const mockUseLiveQuery = vi.fn();
@@ -305,7 +306,7 @@ describe("Sidebar", () => {
 
 describe("FileStorage root folder", () => {
   beforeEach(() => {
-    localStorage.setItem("expanded-folders", "[]");
+    localStorage.clear();
     mockUseLiveQuery.mockReset();
   });
 
@@ -350,5 +351,76 @@ describe("FileStorage root folder", () => {
 describe("languageList", () => {
   it("excludes Excalidraw dev test languages", () => {
     expect(languageList.map((lang) => lang.code)).toEqual(["en", "ru-RU"]);
+  });
+});
+
+describe("ThemeProvider storage isolation and theme-color sync", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.head.innerHTML = "";
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = "#000000";
+    document.head.appendChild(meta);
+  });
+
+  const ThemeSpy = () => {
+    const { theme, setTheme } = useThemeContext();
+    return (
+      <>
+        <span data-testid="theme-value">{theme}</span>
+        <button type="button" onClick={() => setTheme("dark")}>
+          to-dark
+        </button>
+        <button type="button" onClick={() => setTheme("light")}>
+          to-light
+        </button>
+      </>
+    );
+  };
+
+  it("reads legacy key without deleting it, writes to prefixed key, and syncs theme-color", () => {
+    localStorage.setItem("theme", JSON.stringify("dark"));
+
+    render(
+      <ThemeProvider>
+        <ThemeSpy />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+    expect(localStorage.getItem("theme")).toBe(JSON.stringify("dark"));
+    expect(localStorage.getItem("sketchbook:theme")).toBe(
+      JSON.stringify("dark")
+    );
+    expect(
+      document.querySelector('meta[name="theme-color"]')?.getAttribute("content")
+    ).toBe("#1c1c21");
+
+    fireEvent.click(screen.getByRole("button", { name: "to-light" }));
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(localStorage.getItem("theme")).toBe(JSON.stringify("dark"));
+    expect(localStorage.getItem("sketchbook:theme")).toBe(
+      JSON.stringify("light")
+    );
+    expect(
+      document.querySelector('meta[name="theme-color"]')?.getAttribute("content")
+    ).toBe("#f7f7f9");
+  });
+
+  it("falls back to light theme when persisted value is invalid from a sibling app", () => {
+    localStorage.setItem("theme", JSON.stringify("dracula"));
+
+    render(
+      <ThemeProvider>
+        <ThemeSpy />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(document.body.dataset.theme).toBe("light");
+    expect(
+      document.querySelector('meta[name="theme-color"]')?.getAttribute("content")
+    ).toBe("#f7f7f9");
   });
 });
